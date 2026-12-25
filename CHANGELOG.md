@@ -1,3 +1,7 @@
+## 5.0.1
+
+- Fixed "No Material widget found" when the field is not inside a Scaffold or Card (Flutter 3.47).
+
 ## 5.0.0
 
 First release as `multi_select_flutter_ce`, a maintained fork of `multi_select_flutter` 4.1.3.
