@@ -121,7 +121,8 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
   late List<MultiSelectItem<T>> _items;
 
   _MultiSelectBottomSheetState(List<MultiSelectItem<T>> _itemsList) {
-    _items = List.generate(_itemsList.length, (index) => MultiSelectItem<T>.fromOther(_itemsList[index]));
+    _items = List.generate(_itemsList.length,
+        (index) => MultiSelectItem<T>.fromOther(_itemsList[index]));
   }
 
   @override
@@ -242,7 +243,6 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      
       child: DraggableScrollableSheet(
         initialChildSize: widget.initialChildSize ?? 0.3,
         minChildSize: widget.minChildSize ?? 0.3,

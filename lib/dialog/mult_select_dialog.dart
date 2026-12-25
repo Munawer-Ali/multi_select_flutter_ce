@@ -119,7 +119,8 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
   late List<MultiSelectItem<T>> _items;
 
   _MultiSelectDialogState(List<MultiSelectItem<T>> _itemsList) {
-    _items = List.generate(_itemsList.length, (index) => MultiSelectItem<T>.fromOther(_itemsList[index]));
+    _items = List.generate(_itemsList.length,
+        (index) => MultiSelectItem<T>.fromOther(_itemsList[index]));
   }
 
   @override
@@ -263,7 +264,8 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
                               filteredList =
                                   widget.updateSearchQuery(val, widget.items);
                               for (var item in filteredList) {
-                                item.selected = _selectedValues.contains(item.value);
+                                item.selected =
+                                    _selectedValues.contains(item.value);
                               }
                               setState(() {
                                 if (widget.separateSelectedItems) {

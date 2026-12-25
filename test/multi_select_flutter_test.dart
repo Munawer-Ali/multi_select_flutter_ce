@@ -86,4 +86,20 @@ void main() {
     expect(find.text('Date'), findsOneWidget);
     expect(find.text('Apple'), findsNothing);
   });
+
+  testWidgets('works without a Material ancestor (#218)', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Center(
+        child: MultiSelectDialogField<String>(items: _items, onConfirm: (_) {}),
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(MaterialApp(
+      home: Center(
+        child: MultiSelectBottomSheetField<String>(
+            items: _items, onConfirm: (_) {}),
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+  });
 }

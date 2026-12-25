@@ -474,20 +474,23 @@ class __MultiSelectDialogFieldViewState<V>
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: <Widget>[
-        InkWell(
-          borderRadius: widget.buttonInkwellBorderRadius,
-          onTap: () {
-            _showDialog(context);
-          },
-          child: Container(
-            decoration: _buildContainerDecoration(),
-            padding: const EdgeInsets.all(10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                widget.buttonText ?? const Text("Select"),
-                widget.buttonIcon ?? const Icon(Icons.arrow_downward),
-              ],
+        Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: widget.buttonInkwellBorderRadius,
+            onTap: () {
+              _showDialog(context);
+            },
+            child: Container(
+              decoration: _buildContainerDecoration(),
+              padding: const EdgeInsets.all(10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  widget.buttonText ?? const Text("Select"),
+                  widget.buttonIcon ?? const Icon(Icons.arrow_downward),
+                ],
+              ),
             ),
           ),
         ),

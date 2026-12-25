@@ -490,19 +490,22 @@ class __MultiSelectBottomSheetFieldViewState<V>
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       children: <Widget>[
-        InkWell(
-          onTap: () {
-            _showBottomSheet(context);
-          },
-          child: Container(
-            decoration: _buildContainerDecoration(),
-            padding: EdgeInsets.all(10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                widget.buttonText ?? Text("Select"),
-                widget.buttonIcon ?? Icon(Icons.arrow_downward),
-              ],
+        Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: () {
+              _showBottomSheet(context);
+            },
+            child: Container(
+              decoration: _buildContainerDecoration(),
+              padding: EdgeInsets.all(10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  widget.buttonText ?? Text("Select"),
+                  widget.buttonIcon ?? Icon(Icons.arrow_downward),
+                ],
+              ),
             ),
           ),
         ),
