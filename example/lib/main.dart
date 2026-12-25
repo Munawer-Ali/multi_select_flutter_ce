@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:multi_select_flutter/multi_select_flutter.dart';
+import 'package:multi_select_flutter_ce/multi_select_flutter.dart';
 
 void main() {
   runApp(MyApp());

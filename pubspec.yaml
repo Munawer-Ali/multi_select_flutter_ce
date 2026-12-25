@@ -1,10 +1,14 @@
-name: multi_select_flutter
-description: A flexible multi select package for Flutter. Make multi select widgets the way you want.
-version: 4.1.4
-repository: https://github.com/CHB61/flutter-multi-select
-issue_tracker: https://github.com/CHB61/flutter-multi-select
-documentation: https://github.com/CHB61/flutter-multi-select
-homepage: https://github.com/CHB61/flutter-multi-select
+name: multi_select_flutter_ce
+description: >-
+  Maintained fork of multi_select_flutter. Multi select dialog, bottom sheet and chip fields for Flutter with search, selection limit and Dart 3 support.
+version: 5.0.0
+repository: https://github.com/Munawer-Ali/multi_select_flutter_ce
+issue_tracker: https://github.com/Munawer-Ali/multi_select_flutter_ce/issues
+topics:
+  - multi-select
+  - dropdown
+  - form
+  - widget
 
 environment:
   sdk: ^3.6.0

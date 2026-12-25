@@ -1,12 +1,36 @@
+# multi_select_flutter_ce
 
-# Multi Select Flutter
+[![Pub Version](https://img.shields.io/pub/v/multi_select_flutter_ce.svg)](https://pub.dev/packages/multi_select_flutter_ce)
 
-[![Pub Version](https://img.shields.io/pub/v/multi_select_flutter.svg)](https://pub.dev/packages/multi_select_flutter)
-
-Multi Select Flutter is a package for creating multi-select widgets in a variety of ways.
+A maintained fork of [multi_select_flutter](https://pub.dev/packages/multi_select_flutter) by Chris Botha. The original has not been released since November 2022 and doesn't compile with Dart 3 language features. This fork keeps the same widgets and API.
 
 | <img src="https://i.imgur.com/12ba2NO.gif" width="250"/><br /><sub><b>Dialog</b></sub> | <img src="https://i.imgur.com/NqldWcV.gif" width="250"/><br /><sub><b>BottomSheet</b></sub> | <img src="https://i.imgur.com/m7FzBIW.gif" width="250"/><br /><sub><b>ChoiceChip</b></sub> |
 | :---: | :---: | :---: |
+
+## Switching from multi_select_flutter
+
+```yaml
+dependencies:
+  multi_select_flutter_ce: ^5.0.0
+```
+
+```dart
+import 'package:multi_select_flutter_ce/multi_select_flutter.dart';
+```
+
+## What's new in this fork
+
+- `maxSelection` - limit how many items can be picked (dialog and bottom sheet)
+- Selected values are never duplicated
+- Search keeps the selected state of filtered items
+- Dialog can stay open: return `false` from `MultiSelectDialog.onConfirm`
+- Chip padding, ink border radius, error container style, autofocus in search
+- Fixed null check crash in the bottom sheet field and `List<V?>` type errors
+- Dart 3 / current Flutter, no deprecation warnings
+
+### Changing the selection from code
+
+Pass a new list to `initialValue` (for example inside `setState`) and the field updates.
 
 ## Features
 - Supports FormField features like validator.
@@ -175,3 +199,16 @@ void _startAnimation(ScrollController controller) {
 ## Contributing
 
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+## FAQ
+
+**Is multi_select_flutter still maintained?**
+The original package has not had a release since 2022 and has over 100 open issues. `multi_select_flutter_ce` is a maintained fork with the same API.
+
+**How do I limit the number of selected items?**
+Use `maxSelection: 3` on `MultiSelectDialogField` or `MultiSelectBottomSheetField`.
+
+**multi_select_flutter initialValue not working?**
+Values are compared with `==`. If you use your own model class, override `==` and `hashCode` (or use the id as the value). To change the selection later, pass a new list to `initialValue`.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/multi_select_flutter_ce/issues).

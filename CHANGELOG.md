@@ -1,3 +1,19 @@
+## 5.0.0
+
+First release as `multi_select_flutter_ce`, a maintained fork of `multi_select_flutter` 4.1.3.
+
+- **Breaking:** requires Dart 3.6 / Flutter 3.27.
+- New `maxSelection` on dialog and bottom sheet widgets.
+- Selected values are no longer duplicated when checked twice.
+- `MultiSelectDialog.onConfirm` can return `false` to keep the dialog open (#213 by @matiasjuliobello).
+- Search keeps the selected state while filtering (#216 by @sathesherode).
+- Fixed null check in `MultiSelectBottomSheetField` (#217 by @MagnusJohansson).
+- Fixed `List<V?>` type errors (#173 by @ovuruska, #163 by @alexsunderlion).
+- Fixed dismissing the dialog (#104 by @gianzanuz) and search overflow (#33 by @ariefwijaya).
+- Chip padding (#155), ink border radius (#162), error container style (#175), search autofocus (#149).
+- Example app builds again (#211 by @shinriyo).
+- Dart 3: `MultiSelectActions` is a mixin class, `withOpacity` replaced.
+
 
 # Changelog
 
