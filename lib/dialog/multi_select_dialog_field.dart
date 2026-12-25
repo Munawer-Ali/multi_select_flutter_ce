@@ -99,6 +99,9 @@ class MultiSelectDialogField<V> extends FormField<List<V>> {
   /// Moves the selected items to the top of the list.
   final bool separateSelectedItems;
 
+  /// Maximum number of items that can be selected. No limit when null.
+  final int? maxSelection;
+
   /// Set the color of the check in the checkbox
   final Color? checkColor;
 
@@ -141,6 +144,7 @@ class MultiSelectDialogField<V> extends FormField<List<V>> {
     this.searchHintStyle,
     this.selectedItemsTextStyle,
     this.separateSelectedItems = false,
+    this.maxSelection,
     this.checkColor,
     this.isDismissible = true,
     this.onSaved,
@@ -187,6 +191,7 @@ class MultiSelectDialogField<V> extends FormField<List<V>> {
                 searchHintStyle: searchHintStyle,
                 selectedItemsTextStyle: selectedItemsTextStyle,
                 separateSelectedItems: separateSelectedItems,
+                maxSelection: maxSelection,
                 checkColor: checkColor,
                 isDismissible: isDismissible,
               );
@@ -226,6 +231,9 @@ class _MultiSelectDialogFieldView<V> extends StatefulWidget {
   final TextStyle? searchTextStyle;
   final TextStyle? searchHintStyle;
   final bool separateSelectedItems;
+
+  /// Maximum number of items that can be selected. No limit when null.
+  final int? maxSelection;
   final Color? checkColor;
   final bool isDismissible;
   FormFieldState<List<V>>? state;
@@ -261,6 +269,7 @@ class _MultiSelectDialogFieldView<V> extends StatefulWidget {
     this.searchHintStyle,
     this.selectedItemsTextStyle,
     this.separateSelectedItems = false,
+    this.maxSelection,
     this.checkColor,
     required this.isDismissible,
   });
@@ -298,6 +307,7 @@ class _MultiSelectDialogFieldView<V> extends StatefulWidget {
         searchTextStyle = field.searchTextStyle,
         selectedItemsTextStyle = field.selectedItemsTextStyle,
         separateSelectedItems = field.separateSelectedItems,
+        maxSelection = field.maxSelection,
         checkColor = field.checkColor,
         isDismissible = field.isDismissible,
         state = state;
@@ -363,7 +373,7 @@ class __MultiSelectDialogFieldViewState<V>
           chipColor: widget.chipDisplay!.chipColor ??
               ((widget.selectedColor != null &&
                       widget.selectedColor != Colors.transparent)
-                  ? widget.selectedColor!.withOpacity(0.35)
+                  ? widget.selectedColor!.withValues(alpha: 0.35)
                   : null),
           alignment: widget.chipDisplay!.alignment,
           textStyle: widget.chipDisplay!.textStyle,
@@ -383,7 +393,7 @@ class __MultiSelectDialogFieldViewState<V>
         colorator: widget.colorator,
         chipColor: (widget.selectedColor != null &&
                 widget.selectedColor != Colors.transparent)
-            ? widget.selectedColor!.withOpacity(0.35)
+            ? widget.selectedColor!.withValues(alpha: 0.35)
             : null,
       );
     }
@@ -420,12 +430,14 @@ class __MultiSelectDialogFieldViewState<V>
           confirmText: widget.confirmText,
           cancelText: widget.cancelText,
           separateSelectedItems: widget.separateSelectedItems,
+          maxSelection: widget.maxSelection,
           onConfirm: (selected) {
             _selectedItems = selected;
             if (widget.state != null) {
               widget.state!.didChange(_selectedItems);
             }
             if (widget.onConfirm != null) widget.onConfirm!(_selectedItems);
+            return true;
           },
         );
       },
@@ -439,7 +451,7 @@ class __MultiSelectDialogFieldViewState<V>
           border: Border(
             bottom: BorderSide(
               color: hasError
-                  ? Colors.red.shade800.withOpacity(0.6)
+                  ? Colors.red.shade800.withValues(alpha: 0.6)
                   : _selectedItems.isNotEmpty
                       ? (widget.selectedColor != null &&
                               widget.selectedColor != Colors.transparent)

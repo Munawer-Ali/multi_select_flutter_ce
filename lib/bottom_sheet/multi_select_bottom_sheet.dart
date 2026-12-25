@@ -10,7 +10,7 @@ class MultiSelectBottomSheet<T> extends StatefulWidget
   final List<MultiSelectItem<T>> items;
 
   /// The list of selected values before interaction.
-  List<T> initialValue;
+  final List<T> initialValue;
 
   /// The text at the top of the BottomSheet.
   final Widget? title;
@@ -76,6 +76,9 @@ class MultiSelectBottomSheet<T> extends StatefulWidget
   /// Moves the selected items to the top of the list.
   final bool separateSelectedItems;
 
+  /// Maximum number of items that can be selected. No limit when null.
+  final int? maxSelection;
+
   /// Set the color of the check in the checkbox
   final Color? checkColor;
 
@@ -103,6 +106,7 @@ class MultiSelectBottomSheet<T> extends StatefulWidget
     this.searchHintStyle,
     this.selectedItemsTextStyle,
     this.separateSelectedItems = false,
+    this.maxSelection,
     this.checkColor,
   });
 
@@ -157,6 +161,12 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
         ),
         controlAffinity: ListTileControlAffinity.leading,
         onChanged: (checked) {
+          if (checked == true &&
+              !item.selected &&
+              widget.maxSelection != null &&
+              _selectedValues.length >= widget.maxSelection!) {
+            return;
+          }
           setState(() {
             _selectedValues = widget.onItemCheckedChange(
                 _selectedValues, item.value, checked!);
@@ -189,14 +199,14 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
                 ? widget.colorator!(item.value)
                 : widget.selectedColor != null
                     ? widget.selectedColor
-                    : Theme.of(context).primaryColor.withOpacity(0.35),
+                    : Theme.of(context).primaryColor.withValues(alpha: 0.35),
         label: Text(
           item.label,
           style: _selectedValues.contains(item.value)
               ? TextStyle(
                   color: widget.selectedItemsTextStyle?.color ??
                       widget.colorator?.call(item.value) ??
-                      widget.selectedColor?.withOpacity(1) ??
+                      widget.selectedColor?.withValues(alpha: 1) ??
                       Theme.of(context).primaryColor,
                   fontSize: widget.selectedItemsTextStyle != null
                       ? widget.selectedItemsTextStyle!.fontSize
@@ -206,6 +216,12 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
         ),
         selected: item.selected,
         onSelected: (checked) {
+          if (checked == true &&
+              !item.selected &&
+              widget.maxSelection != null &&
+              _selectedValues.length >= widget.maxSelection!) {
+            return;
+          }
           if (checked) {
             item.selected = true;
           } else {
@@ -339,7 +355,7 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
                                 color: (widget.selectedColor != null &&
                                         widget.selectedColor !=
                                             Colors.transparent)
-                                    ? widget.selectedColor!.withOpacity(1)
+                                    ? widget.selectedColor!.withValues(alpha: 1)
                                     : Theme.of(context).primaryColor,
                               ),
                             ),
@@ -359,7 +375,7 @@ class _MultiSelectBottomSheetState<T> extends State<MultiSelectBottomSheet<T>> {
                                 color: (widget.selectedColor != null &&
                                         widget.selectedColor !=
                                             Colors.transparent)
-                                    ? widget.selectedColor!.withOpacity(1)
+                                    ? widget.selectedColor!.withValues(alpha: 1)
                                     : Theme.of(context).primaryColor,
                               ),
                             ),

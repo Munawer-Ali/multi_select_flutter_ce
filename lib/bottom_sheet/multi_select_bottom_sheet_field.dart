@@ -97,6 +97,9 @@ class MultiSelectBottomSheetField<V> extends FormField<List<V>> {
   /// Moves the selected items to the top of the list.
   final bool separateSelectedItems;
 
+  /// Maximum number of items that can be selected. No limit when null.
+  final int? maxSelection;
+
   /// Style the text that is typed into the search field.
   final TextStyle? searchTextStyle;
 
@@ -147,6 +150,7 @@ class MultiSelectBottomSheetField<V> extends FormField<List<V>> {
     this.searchHintStyle,
     this.selectedItemsTextStyle,
     this.separateSelectedItems = false,
+    this.maxSelection,
     this.checkColor,
     this.isDismissible = true,
     this.key,
@@ -192,6 +196,7 @@ class MultiSelectBottomSheetField<V> extends FormField<List<V>> {
                 searchable: searchable,
                 selectedColor: selectedColor,
                 separateSelectedItems: separateSelectedItems,
+                maxSelection: maxSelection,
                 shape: shape,
                 checkColor: checkColor,
                 isDismissible: isDismissible,
@@ -234,6 +239,9 @@ class _MultiSelectBottomSheetFieldView<V> extends StatefulWidget {
   final TextStyle? searchTextStyle;
   final TextStyle? searchHintStyle;
   final bool separateSelectedItems;
+
+  /// Maximum number of items that can be selected. No limit when null.
+  final int? maxSelection;
   final Color? checkColor;
   final bool isDismissible;
   FormFieldState<List<V>>? state;
@@ -270,6 +278,7 @@ class _MultiSelectBottomSheetFieldView<V> extends StatefulWidget {
     this.searchHintStyle,
     this.selectedItemsTextStyle,
     required this.separateSelectedItems,
+    this.maxSelection,
     this.checkColor,
     required this.isDismissible,
   });
@@ -308,6 +317,7 @@ class _MultiSelectBottomSheetFieldView<V> extends StatefulWidget {
         searchTextStyle = field.searchTextStyle,
         selectedItemsTextStyle = field.selectedItemsTextStyle,
         separateSelectedItems = field.separateSelectedItems,
+        maxSelection = field.maxSelection,
         checkColor = field.checkColor,
         isDismissible = field.isDismissible,
         state = state;
@@ -373,7 +383,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
           chipColor: widget.chipDisplay!.chipColor ??
               ((widget.selectedColor != null &&
                       widget.selectedColor != Colors.transparent)
-                  ? widget.selectedColor!.withOpacity(0.35)
+                  ? widget.selectedColor!.withValues(alpha: 0.35)
                   : null),
           alignment: widget.chipDisplay!.alignment,
           textStyle: widget.chipDisplay!.textStyle,
@@ -392,7 +402,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
         colorator: widget.colorator,
         chipColor: (widget.selectedColor != null &&
                 widget.selectedColor != Colors.transparent)
-            ? widget.selectedColor!.withOpacity(0.35)
+            ? widget.selectedColor!.withValues(alpha: 0.35)
             : null,
       );
     }
@@ -427,6 +437,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
             cancelText: widget.cancelText,
             confirmText: widget.confirmText,
             separateSelectedItems: widget.separateSelectedItems,
+            maxSelection: widget.maxSelection,
             initialValue: _selectedItems,
             onConfirm: (selected) {
               if (widget.state != null) {
@@ -434,6 +445,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
               }
               _selectedItems = selected;
               if (widget.onConfirm != null) widget.onConfirm!(selected);
+              return true;
             },
             onSelectionChanged: widget.onSelectionChanged,
             searchable: widget.searchable,
@@ -455,7 +467,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
           border: Border(
             bottom: BorderSide(
               color: hasError
-                  ? Colors.red.shade800.withOpacity(0.6)
+                  ? Colors.red.shade800.withValues(alpha: 0.6)
                   : _selectedItems.isNotEmpty
                       ? (widget.selectedColor != null &&
                               widget.selectedColor != Colors.transparent)

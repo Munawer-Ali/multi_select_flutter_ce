@@ -75,6 +75,9 @@ class MultiSelectDialog<T> extends StatefulWidget with MultiSelectActions<T> {
   /// Moves the selected items to the top of the list.
   final bool separateSelectedItems;
 
+  /// Maximum number of items that can be selected. No limit when null.
+  final int? maxSelection;
+
   /// Set the color of the check in the checkbox
   final Color? checkColor;
 
@@ -102,6 +105,7 @@ class MultiSelectDialog<T> extends StatefulWidget with MultiSelectActions<T> {
     this.searchTextStyle,
     this.selectedItemsTextStyle,
     this.separateSelectedItems = false,
+    this.maxSelection,
     this.checkColor,
   });
 
@@ -155,6 +159,12 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
         ),
         controlAffinity: ListTileControlAffinity.leading,
         onChanged: (checked) {
+          if (checked == true &&
+              !item.selected &&
+              widget.maxSelection != null &&
+              _selectedValues.length >= widget.maxSelection!) {
+            return;
+          }
           setState(() {
             _selectedValues = widget.onItemCheckedChange(
                 _selectedValues, item.value, checked!);
@@ -184,14 +194,14 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
         backgroundColor: widget.unselectedColor,
         selectedColor: widget.colorator?.call(item.value) ??
             widget.selectedColor ??
-            Theme.of(context).primaryColor.withOpacity(0.35),
+            Theme.of(context).primaryColor.withValues(alpha: 0.35),
         label: Text(
           item.label,
           style: item.selected
               ? TextStyle(
                   color: widget.selectedItemsTextStyle?.color ??
                       widget.colorator?.call(item.value) ??
-                      widget.selectedColor?.withOpacity(1) ??
+                      widget.selectedColor?.withValues(alpha: 1) ??
                       Theme.of(context).primaryColor,
                   fontSize: widget.selectedItemsTextStyle?.fontSize,
                 )
@@ -199,6 +209,12 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
         ),
         selected: item.selected,
         onSelected: (checked) {
+          if (checked == true &&
+              !item.selected &&
+              widget.maxSelection != null &&
+              _selectedValues.length >= widget.maxSelection!) {
+            return;
+          }
           if (checked) {
             item.selected = true;
           } else {
@@ -310,7 +326,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
                 style: TextStyle(
                   color: (widget.selectedColor != null &&
                           widget.selectedColor != Colors.transparent)
-                      ? widget.selectedColor!.withOpacity(1)
+                      ? widget.selectedColor!.withValues(alpha: 1)
                       : Theme.of(context).primaryColor,
                 ),
               ),
@@ -325,7 +341,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
                 style: TextStyle(
                   color: (widget.selectedColor != null &&
                           widget.selectedColor != Colors.transparent)
-                      ? widget.selectedColor!.withOpacity(1)
+                      ? widget.selectedColor!.withValues(alpha: 1)
                       : Theme.of(context).primaryColor,
                 ),
               ),
