@@ -11,7 +11,7 @@ A maintained fork of [multi_select_flutter](https://pub.dev/packages/multi_selec
 
 ```yaml
 dependencies:
-  multi_select_flutter_ce: ^5.0.1
+  multi_select_flutter_ce: ^5.1.0
 ```
 
 ```dart

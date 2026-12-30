@@ -1,3 +1,7 @@
+## 5.1.0
+
+* `MultiSelectDialogField`, `MultiSelectBottomSheetField` and `MultiSelectChipField` follow `FormState.reset()` and `FormFieldState.didChange()`, so selected items can be changed from code (#12).
+
 ## 5.0.2
 
 * Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
