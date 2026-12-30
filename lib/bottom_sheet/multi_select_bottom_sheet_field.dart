@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart' show IterableExtension;
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../util/multi_select_list_type.dart';
 import '../chip_display/multi_select_chip_display.dart';
