@@ -102,4 +102,77 @@ void main() {
     ));
     expect(tester.takeException(), isNull);
   });
+
+  bool chipSelected(WidgetTester tester, String label) => tester
+      .widget<ChoiceChip>(find.ancestor(
+          of: find.text(label), matching: find.byType(ChoiceChip)))
+      .selected;
+
+  testWidgets('chip field follows Form reset and didChange', (tester) async {
+    final formKey = GlobalKey<FormState>();
+    final fieldKey = GlobalKey<FormFieldState<List<String>>>();
+    await tester.pumpWidget(_app(Form(
+      key: formKey,
+      child: MultiSelectChipField<String>(key: fieldKey, items: _items),
+    )));
+    await tester.tap(find.text('Apple'));
+    await tester.pump();
+    expect(chipSelected(tester, 'Apple'), isTrue);
+
+    formKey.currentState!.reset();
+    await tester.pump();
+    expect(chipSelected(tester, 'Apple'), isFalse);
+
+    fieldKey.currentState!.didChange(['Cherry']);
+    await tester.pump();
+    expect(chipSelected(tester, 'Cherry'), isTrue);
+    expect(fieldKey.currentState!.value, ['Cherry']);
+  });
+
+  testWidgets('dialog field opens with a value set by didChange',
+      (tester) async {
+    final fieldKey = GlobalKey<FormFieldState<List<String>>>();
+    List<String>? confirmed;
+    await tester.pumpWidget(_app(MultiSelectDialogField<String>(
+      key: fieldKey,
+      items: _items,
+      onConfirm: (v) => confirmed = v,
+    )));
+    fieldKey.currentState!.didChange(['Banana']);
+    await tester.pump();
+    await tester.tap(find.text('Select'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(confirmed, ['Banana']);
+  });
+
+  testWidgets('bottom sheet field clears on Form reset', (tester) async {
+    final formKey = GlobalKey<FormState>();
+    List<String>? confirmed;
+    await tester.pumpWidget(_app(Form(
+      key: formKey,
+      child: MultiSelectBottomSheetField<String>(
+        items: _items,
+        initialChildSize: 0.9,
+        maxChildSize: 0.95,
+        onConfirm: (v) => confirmed = v,
+      ),
+    )));
+    await tester.tap(find.text('Select'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Date'));
+    await tester.pump();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(confirmed, ['Date']);
+
+    formKey.currentState!.reset();
+    await tester.pump();
+    await tester.tap(find.text('Select'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(confirmed, isEmpty);
+  });
 }

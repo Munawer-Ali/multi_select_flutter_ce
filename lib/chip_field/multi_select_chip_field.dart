@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../multi_select_flutter.dart';
@@ -284,6 +285,11 @@ class __MultiSelectChipFieldViewState<V>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         widget.state!.didChange(_selectedValues);
       });
+    } else {
+      final value = widget.state?.value;
+      if (value != null && !listEquals(value, _selectedValues)) {
+        _selectedValues = List.of(value);
+      }
     }
     if (oldWidget.items != widget.items) {
       _items = [...widget.items];

@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart' show IterableExtension;
+import 'package:flutter/foundation.dart' show listEquals;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../util/multi_select_list_type.dart';
@@ -339,6 +340,11 @@ class __MultiSelectDialogFieldViewState<V>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         widget.state!.didChange(_selectedItems);
       });
+    } else {
+      final value = widget.state?.value;
+      if (value != null && !listEquals(value, _selectedItems)) {
+        _selectedItems = List.of(value);
+      }
     }
   }
 
