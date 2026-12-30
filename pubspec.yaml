@@ -1,14 +1,15 @@
 name: multi_select_flutter_ce
 description: >-
   Maintained fork of multi_select_flutter. Multi select dialog, bottom sheet and chip fields for Flutter with search, selection limit and Dart 3 support.
-version: 5.1.0
+version: 5.1.1
 repository: https://github.com/Munawer-Ali/multi_select_flutter_ce
 issue_tracker: https://github.com/Munawer-Ali/multi_select_flutter_ce/issues
 topics:
-  - multi-select
+  - multiselect
   - dropdown
   - form
-  - widget
+  - chips
+  - ui
 
 environment:
   sdk: ^3.6.0
@@ -59,3 +60,7 @@ flutter:
   #
   # For details regarding fonts in packages, see
   # https://flutter.dev/custom-fonts/#from-packages
+
+screenshots:
+  - description: 'MultiSelectDialogField dialog and MultiSelectChipField'
+    path: screenshots/multi_select.png

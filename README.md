@@ -7,11 +7,13 @@ A maintained fork of [multi_select_flutter](https://pub.dev/packages/multi_selec
 | <img src="https://i.imgur.com/12ba2NO.gif" width="250"/><br /><sub><b>Dialog</b></sub> | <img src="https://i.imgur.com/NqldWcV.gif" width="250"/><br /><sub><b>BottomSheet</b></sub> | <img src="https://i.imgur.com/m7FzBIW.gif" width="250"/><br /><sub><b>ChoiceChip</b></sub> |
 | :---: | :---: | :---: |
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/multi_select_flutter_ce/main/screenshots/multi_select.png" width="360" alt="MultiSelectDialogField dialog and MultiSelectChipField" />
+
 ## Switching from multi_select_flutter
 
 ```yaml
 dependencies:
-  multi_select_flutter_ce: ^5.1.0
+  multi_select_flutter_ce: ^5.1.1
 ```
 
 ```dart

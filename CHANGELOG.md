@@ -1,3 +1,7 @@
+## 5.1.1
+
+* Screenshot on pub.dev and in the README, topics for pub.dev search.
+
 ## 5.1.0
 
 * `MultiSelectDialogField`, `MultiSelectBottomSheetField` and `MultiSelectChipField` follow `FormState.reset()` and `FormFieldState.didChange()`, so selected items can be changed from code (#12).
