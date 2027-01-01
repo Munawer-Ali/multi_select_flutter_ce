@@ -415,7 +415,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
     }
   }
 
-  _showBottomSheet(BuildContext ctx) async {
+  Future<void> _showBottomSheet(BuildContext ctx) async {
     List<V>? myVar = await showModalBottomSheet<List<V>>(
         isDismissible: widget.isDismissible,
         backgroundColor: widget.backgroundColor,
@@ -467,7 +467,7 @@ class __MultiSelectBottomSheetFieldViewState<V>
     }
   }
 
-  _buildContainerDecoration() {
+  BoxDecoration _buildContainerDecoration() {
     final hasError = widget.state?.hasError ?? false;
     final decoration = widget.decoration ??
         BoxDecoration(

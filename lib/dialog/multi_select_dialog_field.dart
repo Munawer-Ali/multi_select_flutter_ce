@@ -407,7 +407,7 @@ class __MultiSelectDialogFieldViewState<V>
   }
 
   /// Calls showDialog() and renders a MultiSelectDialog.
-  _showDialog(BuildContext ctx) async {
+  Future<void> _showDialog(BuildContext ctx) async {
     await showDialog(
       barrierColor: widget.barrierColor,
       barrierDismissible: widget.isDismissible,
@@ -451,7 +451,7 @@ class __MultiSelectDialogFieldViewState<V>
     );
   }
 
-  _buildContainerDecoration() {
+  BoxDecoration _buildContainerDecoration() {
     final hasError = widget.state?.hasError ?? false;
     final decoration = widget.decoration ??
         BoxDecoration(

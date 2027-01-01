@@ -270,8 +270,9 @@ class __MultiSelectChipFieldViewState<V>
     super.initState();
     _selectedValues.addAll(widget.initialValue);
 
-    if (widget.scrollControl != null && widget.scroll)
+    if (widget.scrollControl != null && widget.scroll) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToPosition());
+    }
   }
 
   @override
@@ -296,7 +297,7 @@ class __MultiSelectChipFieldViewState<V>
     }
   }
 
-  _scrollToPosition() {
+  void _scrollToPosition() {
     widget.scrollControl!(_scrollController);
   }
 
