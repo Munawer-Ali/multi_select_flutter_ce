@@ -1,3 +1,7 @@
+## 5.1.2
+
+* Analysis fixes (return types).
+
 ## 5.1.1
 
 * Screenshot on pub.dev and in the README, topics for pub.dev search.
