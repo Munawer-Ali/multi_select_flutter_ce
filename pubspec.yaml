@@ -1,7 +1,7 @@
 name: multi_select_flutter_ce
 description: >-
   Maintained fork of multi_select_flutter. Multi select dialog, bottom sheet and chip fields for Flutter with search, selection limit and Dart 3 support.
-version: 5.1.2
+version: 5.1.3
 repository: https://github.com/Munawer-Ali/multi_select_flutter_ce
 issue_tracker: https://github.com/Munawer-Ali/multi_select_flutter_ce/issues
 topics:

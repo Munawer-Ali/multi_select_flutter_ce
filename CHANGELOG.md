@@ -1,3 +1,7 @@
+## 5.1.3
+
+* Analysis fix (wildcard parameter).
+
 ## 5.1.2
 
 * Analysis fixes (return types).
